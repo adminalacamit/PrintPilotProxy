@@ -3,7 +3,7 @@
 We welcome contributions! Please follow these guidelines:
 
 ## Getting Started
-1. Clone the repository: `git clone https://github.com/balacam/PrintPilotProxy.git`
+1. Clone the repository: `git clone https://github.com/adminalacamit/PrintPilotProxy.git`
 2. Ensure you have the .NET 10 SDK installed.
 3. Build the solution: `dotnet build PrintPilotProxy.sln` (always name the solution; see docs/BUILD.md)
 4. Run tests: `dotnet test PrintPilotProxy.sln`
