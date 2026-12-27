@@ -48,7 +48,7 @@ dotnet test tests/PrintPilotProxy.App.Tests/PrintPilotProxy.App.Tests.csproj
   reported as skipped on Windows. On Linux and macOS, run
   `dotnet test PrintPilotProxy.sln -c Release -p:EnableWindowsTargeting=true`. The WPF suite runs on Windows.
 
-- **`PrintPilotProxy.App.Tests`**: Validates WPF MVVM view models, log parsing, navigation routes, the shared `StatusPoller`, and that the pages which save the configuration send settings they have no UI for (the destination host list) back unchanged. Note that tests involving WPF views require a Windows STA (Single-Threaded Apartment) thread.
+- **`PrintPilotProxy.App.Tests`**: Validates WPF MVVM view models, log parsing, navigation routes, the shared `StatusPoller`, and that the pages which save the configuration send settings they do not edit (the destination host list) back unchanged. Note that tests involving WPF views require a Windows STA (Single-Threaded Apartment) thread.
 
 ## Tests never write to ProgramData
 The engine writes a root certificate file on every start and the App writes a navigation diagnostic log. Tests route

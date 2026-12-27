@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Valfritt: endast vissa målvärdar bör kunna nås via proxyn.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Målen är begränsade till {0} tillåtna värdposter.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Målvärdar är inte begränsade: en tillåten klient kan nå vilken värd som helst, även interna, på en tillåten port.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Valfritt: ange tillåtna mål i config.json (security.allowedDestinationHosts), sätt security.destinationHostRestrictionsEnabled till true och starta om proxyn.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Valfritt: lägg till tillåtna mål på den här sidan, aktivera "Begränsa destinationsvärdar" och verkställ.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Säkerhet &amp; åtkomst</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Konfigurera regler för klientåtkomst och destinationsportbegränsningar.</value></data>

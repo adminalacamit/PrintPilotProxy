@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Facultatif : seuls certains hôtes de destination devraient être accessibles via le proxy.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Les destinations sont limitées à {0} entrées d&apos;hôte autorisées.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Les hôtes de destination ne sont pas restreints : un client autorisé peut joindre n&apos;importe quel hôte, y compris interne, sur un port autorisé.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Facultatif : indiquez les destinations autorisées dans config.json (security.allowedDestinationHosts), mettez security.destinationHostRestrictionsEnabled à true, puis redémarrez le proxy.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Facultatif : ajoutez les destinations autorisées sur cette page, activez « Restreindre les hôtes de destination », puis appliquez.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Sécurité et accès</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configurer les règles d&apos;accès client et les restrictions de port de destination.</value></data>

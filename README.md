@@ -94,11 +94,11 @@ The image is on Docker Hub as [`adminalacamit/printpilot-proxy`](https://hub.doc
 docker run -d --name printpilotproxy --restart unless-stopped \
   --network host \
   -v printpilotproxy-data:/data \
-  adminalacamit/printpilot-proxy:1.3.0
+  adminalacamit/printpilot-proxy:1.3.1
 ```
 
 > [!TIP]
-> `1.3.0` is a fixed version and is recommended for servers. To always get the newest release, use `adminalacamit/printpilot-proxy:latest`.
+> `1.3.1` is a fixed version and is recommended for servers. To always get the newest release, use `adminalacamit/printpilot-proxy:latest`.
 
 > [!WARNING]
 > Before you start it, allow inbound TCP `3128` and UDP `37421` in the host firewall **from your client network only**.

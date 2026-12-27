@@ -7,14 +7,14 @@ PrintPilotProxy ships a Linux container image containing the headless proxy serv
 On a native Linux host, `--network host` gives the proxy direct access to the LAN for discovery. Before starting it, restrict inbound TCP 3128 and UDP 37421 to your client network in the host firewall.
 
 ```sh
-docker pull adminalacamit/printpilot-proxy:1.3.0
+docker pull adminalacamit/printpilot-proxy:1.3.1
 docker run -d --name printpilotproxy --restart unless-stopped \
   --network host \
   -v printpilotproxy-data:/data \
-  adminalacamit/printpilot-proxy:1.3.0
+  adminalacamit/printpilot-proxy:1.3.1
 ```
 
-`1.3.0` is a fixed version and is recommended for servers. To always get the newest release, use `latest` instead: `adminalacamit/printpilot-proxy:latest`.
+`1.3.1` is a fixed version and is recommended for servers. To always get the newest release, use `latest` instead: `adminalacamit/printpilot-proxy:latest`.
 
 For Docker Desktop, replace `--network host` with `-p 192.168.10.10:3128:3128/tcp -p 192.168.10.10:37421:37421/udp`, using the host address on the client network in place of `192.168.10.10`. Enter that host address in PrintPilot's Internet Settings when UDP discovery does not reach the container.
 
