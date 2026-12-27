@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Hlavní panel</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Nastavení sítě</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Povolení klienti</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Oprávnění</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Brána firewall</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Služba</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Protokoly</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Konfigurace byla úspěšně aplikována. Proxy se restartuje s novými nastaveními.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Aplikace selhala: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Neočekávaná chyba: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Povolení klienti</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Oprávnění</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Režim přístupu klientů</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Povolit všem klientům  —  jakákoliv dosažitelná IP adresa může použít proxy</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Povolit všem&apos; je pohodlné, ale jakékoliv zařízení v síti může toto proxy používat.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Volitelně by přes proxy měli být dostupní jen určití cíloví hostitelé.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Cíle jsou omezeny na {0} povolených položek hostitelů.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Cíloví hostitelé nejsou omezeni: povolený klient se na povoleném portu dostane k libovolnému hostiteli, i k interním.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Volitelně: přidejte povolené cíle na této stránce, zapněte „Omezit cílové hostitele“ a změnu použijte.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Volitelně: přidejte povolené cíle na stránce „Oprávnění“, zapněte „Omezit cílové hostitele“ a změnu použijte.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Zabezpečení a přístup</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Konfigurace pravidel přístupu klientů a omezení cílových portů.</value></data>

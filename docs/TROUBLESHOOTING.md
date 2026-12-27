@@ -33,7 +33,7 @@ reproduce the problem, then set it back to `Information`. Debug is verbose: seve
 
 - **Possible Cause**: The warning `The configuration file ... has no clientAccess section` (or `... without a mode`).
   - **Diagnosis**: The file does not state `clientAccess.mode`, so it is loaded as `AllowList` and clients not in the list get 403 (up to 1.0.2 such a file meant AllowAll).
-  - **Resolution**: Choose the mode on the Allowed Clients page and save, or add `"mode": "AllowList"` (or `"AllowAll"`) to the `clientAccess` section. Note that property names in the file are camelCase and case-sensitive.
+  - **Resolution**: Choose the mode on the Permissions page and save, or add `"mode": "AllowList"` (or `"AllowAll"`) to the `clientAccess` section. Note that property names in the file are camelCase and case-sensitive.
 
 - **Possible Cause**: Insufficient permissions.
   - **Diagnosis**: The service cannot read/write to `C:\ProgramData\PrintPilotProxy`.

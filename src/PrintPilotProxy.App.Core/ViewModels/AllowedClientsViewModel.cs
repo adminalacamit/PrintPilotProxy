@@ -33,9 +33,13 @@ public partial class AllowedClientsViewModel : ObservableObject, IDisposable
 
     private ProxyConfiguration? _currentConfig;
 
-    public AllowedClientsViewModel(IpcClientService ipc)
+    /// <summary>The destination host allow list editor, saved on its own; null when the host registers none.</summary>
+    public DestinationHostsViewModel? DestinationHosts { get; }
+
+    public AllowedClientsViewModel(IpcClientService ipc, DestinationHostsViewModel? destinationHosts = null)
     {
         _ipc = ipc;
+        DestinationHosts = destinationHosts;
         _onLanguageChanged = (_, _) => _ = LoadAsync();
         LocalizationService.Instance.PropertyChanged += _onLanguageChanged;
         _ = LoadAsync();

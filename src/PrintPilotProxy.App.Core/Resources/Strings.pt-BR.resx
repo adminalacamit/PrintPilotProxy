@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Painel</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Configurações de rede</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Clientes permitidos</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Permissões</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Firewall</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Serviço</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Logs</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Configuração aplicada com sucesso. O proxy foi reiniciado com as novas configurações.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Falha ao aplicar: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Erro inesperado: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Clientes permitidos</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Permissões</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Modo de acesso de clientes</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Permitir todos os clientes  —  qualquer IP acessível pode usar o proxy</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Permitir todos&apos; é conveniente, mas qualquer dispositivo na rede pode usar este proxy.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Opcionalmente, apenas hosts de destino específicos devem ser acessíveis pelo proxy.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Os destinos estão limitados a {0} entradas de host permitidas.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Os hosts de destino não estão restritos: um cliente permitido pode alcançar qualquer host, inclusive internos, em uma porta permitida.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opcional: adicione os destinos permitidos nesta página, ative "Restringir destinos" e aplique.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opcional: adicione os destinos permitidos na página "Permissões", ative "Restringir destinos" e aplique.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Segurança e Acesso</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configure regras de acesso de clientes e restrições de portas de destino.</value></data>

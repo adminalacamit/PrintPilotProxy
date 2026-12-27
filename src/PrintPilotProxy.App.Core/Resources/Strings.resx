@@ -19,7 +19,7 @@
   <!-- Navigation sidebar -->
   <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
   <data name="Nav.NetworkSettings" xml:space="preserve"><value>Network Settings</value></data>
-  <data name="Nav.AllowedClients" xml:space="preserve"><value>Allowed Clients</value></data>
+  <data name="Nav.AllowedClients" xml:space="preserve"><value>Permissions</value></data>
   <data name="Nav.Firewall" xml:space="preserve"><value>Firewall</value></data>
   <data name="Nav.Service" xml:space="preserve"><value>Service</value></data>
   <data name="Nav.Logs" xml:space="preserve"><value>Logs</value></data>
@@ -91,7 +91,7 @@
   <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Unexpected error: {0}</value></data>
 
   <!-- Allowed Clients -->
-  <data name="Page.AllowedClients" xml:space="preserve"><value>Allowed Clients</value></data>
+  <data name="Page.AllowedClients" xml:space="preserve"><value>Permissions</value></data>
   <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Client Access Mode</value></data>
   <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Allow all clients  —  any reachable IP may use the proxy</value></data>
   <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ AllowAll is convenient but any device on the network can use this proxy.</value></data>
@@ -298,7 +298,7 @@
   <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Optionally, only specific destination hosts should be reachable through the proxy.</value></data>
   <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Destinations are limited to {0} allowed host entries.</value></data>
   <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Destination hosts are not restricted: an allowed client can reach any host, internal ones included, on an allowed port.</value></data>
-  <data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: add the allowed destinations on this page, turn on "Restrict destination hosts" and apply.</value></data>
+  <data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: add the allowed destinations on the Permissions page, turn on "Restrict destination hosts" and apply.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Security &amp; Access</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configure client access rules and destination port restrictions.</value></data>
@@ -435,7 +435,7 @@
   <data name="Fw.NotManagedText" xml:space="preserve"><value>Allow TCP {0} and UDP {1} from the client networks in your operating system’s firewall.</value></data>
   <data name="Fw.CopyCommands" xml:space="preserve"><value>Copy commands</value></data>
   <data name="Fw.Msgs.CommandsCopied" xml:space="preserve"><value>Firewall commands copied.</value></data>
-  <data name="Sec.Hosts.Title" xml:space="preserve"><value>Destination host allow list</value></data>
+  <data name="Sec.Hosts.Title" xml:space="preserve"><value>Destination Host Allow List</value></data>
   <data name="Sec.Hosts.Enable" xml:space="preserve"><value>Restrict destination hosts</value></data>
   <data name="Sec.Hosts.Hint" xml:space="preserve"><value>Matches the requested host. You can enter a name, a wildcard domain, an IP address or a CIDR range.</value></data>
   <data name="Sec.Hosts.Entry" xml:space="preserve"><value>Host or network</value></data>

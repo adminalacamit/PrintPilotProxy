@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Kontrollpanel</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Nätverksinställningar</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Tillåtna klienter</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Behörigheter</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Brandvägg</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Tjänst</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Loggar</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Konfigurationen har tillämpats. Proxyn startas om med de nya inställningarna.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Tillämpning misslyckades: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Oväntat fel: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Tillåtna klienter</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Behörigheter</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Klientåtkomstläge</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Tillåt alla klienter  —  varje nåbar IP-adress kan använda proxyn</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Tillåt alla&apos; är bekvämt, men varje enhet i nätverket kan använda denna proxy.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Valfritt: endast vissa målvärdar bör kunna nås via proxyn.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Målen är begränsade till {0} tillåtna värdposter.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Målvärdar är inte begränsade: en tillåten klient kan nå vilken värd som helst, även interna, på en tillåten port.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Valfritt: lägg till tillåtna mål på den här sidan, aktivera "Begränsa destinationsvärdar" och verkställ.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Valfritt: lägg till tillåtna mål på sidan "Behörigheter", aktivera "Begränsa destinationsvärdar" och verkställ.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Säkerhet &amp; åtkomst</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Konfigurera regler för klientåtkomst och destinationsportbegränsningar.</value></data>

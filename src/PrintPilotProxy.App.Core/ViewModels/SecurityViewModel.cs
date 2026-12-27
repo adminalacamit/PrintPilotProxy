@@ -13,7 +13,6 @@ public partial class SecurityViewModel : ObservableObject, IDisposable
 {
     private readonly IpcClientService _ipc;
     private readonly System.ComponentModel.PropertyChangedEventHandler _onLanguageChanged;
-    private readonly EventHandler? _onHostsApplied;
 
     public ObservableCollection<SecurityCheckItem> Checks { get; } = new();
 
@@ -21,34 +20,16 @@ public partial class SecurityViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _overallStatus = string.Empty;
     [ObservableProperty] private string _overallStatusBrushKey = "TextBrush";
 
-    /// <summary>The destination host allow list editor; null when the host registers none.</summary>
-    public DestinationHostsViewModel? DestinationHosts { get; }
-
-    public SecurityViewModel(IpcClientService ipc, DestinationHostsViewModel? destinationHosts = null)
+    public SecurityViewModel(IpcClientService ipc)
     {
         _ipc = ipc;
-        DestinationHosts = destinationHosts;
         _onLanguageChanged = (_, _) => _ = RunAuditAsync();
         LocalizationService.Instance.PropertyChanged += _onLanguageChanged;
-        if (destinationHosts is not null)
-        {
-            // The audit includes a destination host check (SEC008); run it again after a change.
-            _onHostsApplied = (_, _) => _ = RunAuditAsync();
-            destinationHosts.Applied += _onHostsApplied;
-        }
-
         _ = RunAuditAsync();
     }
 
     /// <summary>Stops re-running the audit on language changes once the page is left (the main view model disposes it).</summary>
-    public void Dispose()
-    {
-        LocalizationService.Instance.PropertyChanged -= _onLanguageChanged;
-        if (DestinationHosts is not null && _onHostsApplied is not null)
-        {
-            DestinationHosts.Applied -= _onHostsApplied;
-        }
-    }
+    public void Dispose() => LocalizationService.Instance.PropertyChanged -= _onLanguageChanged;
 
     [RelayCommand]
     private async Task RunAuditAsync()

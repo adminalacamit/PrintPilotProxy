@@ -116,7 +116,7 @@ internal sealed class DesktopPages : IPageViewFactory
                 Action("Action.Add", "AddClientCommand")),
             Actions(Action("Action.Apply", "ApplyCommand", primary: true), Action("Action.Reload", "LoadCommand")));
         editor.Bind(Control.IsEnabledProperty, new Binding("!IsBusy"));
-        return Stack(Status(), editor);
+        return Stack(Status(), editor, DestinationHosts());
     }
 
     private static Control Service() => Stack(
@@ -181,7 +181,11 @@ internal sealed class DesktopPages : IPageViewFactory
         Panel(Actions(Text("OverallStatus", "section"), Action("Diag.RunAll", "RunAllCommand", primary: true))),
         Checks("Results", "StatusLabel"));
 
-    private static Control Security()
+    private static Control Security() => Stack(Section("Sec.Title", Text("OverallStatus"),
+        Action("Sec.RerunAudit", "RunAuditCommand"), Checks("Checks", "LevelLabel")));
+
+    // Shown on the Permissions page; it has its own Apply button.
+    private static Control DestinationHosts()
     {
         var hosts = new ListBox { Height = 130 };
         hosts.Bind(ItemsControl.ItemsSourceProperty, new Binding("Hosts"));
@@ -197,8 +201,7 @@ internal sealed class DesktopPages : IPageViewFactory
         fields.Bind(Control.IsEnabledProperty, new Binding("!IsBusy"));
         var editor = Section("Sec.Hosts.Title", Label("Sec.Hosts.Hint", "detail"), fields, Status());
         editor.Bind(Control.DataContextProperty, new Binding("DestinationHosts"));
-        return Stack(editor, Section("Sec.Title", Text("OverallStatus"),
-            Action("Sec.RerunAudit", "RunAuditCommand"), Checks("Checks", "LevelLabel")));
+        return editor;
     }
 
     private static Control Language() => Section("Lang.Title", Label("Lang.Description", "detail"),

@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Табло</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Мрежови настройки</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Разрешени клиенти</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Разрешения</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Защитна стена</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Услуга</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Дневници</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Конфигурацията е приложена успешно. Proxy се рестартира с новите настройки.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Прилагането се провали: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Неочаквана грешка: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Разрешени клиенти</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Разрешения</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Режим на достъп на клиенти</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Разреши на всички клиенти  —  всеки достъпен IP адрес може да използва proxy</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Разреши на всички&apos; е удобно, но всяко устройство в мрежата може да използва това proxy.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>По избор през проксито трябва да са достъпни само определени целеви хостове.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Целите са ограничени до {0} разрешени записа за хостове.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Целевите хостове не са ограничени: разрешен клиент може да достигне всеки хост, включително вътрешни, на разрешен порт.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>По избор: добавете разрешените цели на тази страница, включете „Ограничаване на целевите хостове“ и приложете промяната.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>По избор: добавете разрешените цели на страницата „Разрешения“, включете „Ограничаване на целевите хостове“ и приложете промяната.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Сигурност и достъп</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Конфигурирайте правилата за достъп на клиенти и ограниченията за целеви портове.</value></data>
