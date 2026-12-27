@@ -253,6 +253,7 @@ public partial class App : Application
         services.AddTransient<LogsViewModel>();
         services.AddTransient<DiagnosticsViewModel>();
         services.AddTransient<LanguageViewModel>();
+        services.AddTransient<DestinationHostsViewModel>();
         services.AddTransient<SecurityViewModel>();
         services.AddTransient<AboutViewModel>();
         return services.BuildServiceProvider();

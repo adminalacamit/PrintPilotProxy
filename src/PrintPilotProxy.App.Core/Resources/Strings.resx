@@ -298,7 +298,7 @@
   <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Optionally, only specific destination hosts should be reachable through the proxy.</value></data>
   <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Destinations are limited to {0} allowed host entries.</value></data>
   <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Destination hosts are not restricted: an allowed client can reach any host, internal ones included, on an allowed port.</value></data>
-  <data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: list the allowed destinations in config.json (security.allowedDestinationHosts), set security.destinationHostRestrictionsEnabled to true, then restart the proxy.</value></data>
+  <data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: add the allowed destinations on this page, turn on "Restrict destination hosts" and apply.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Security &amp; Access</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configure client access rules and destination port restrictions.</value></data>

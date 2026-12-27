@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Optional sollten über den Proxy nur bestimmte Zielhosts erreichbar sein.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Ziele sind auf {0} erlaubte Host-Einträge beschränkt.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Zielhosts sind nicht eingeschränkt: Ein zugelassener Client kann über einen erlaubten Port jeden Host erreichen, auch interne.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: Erlaubte Ziele in config.json eintragen (security.allowedDestinationHosts), security.destinationHostRestrictionsEnabled auf true setzen und den Proxy neu starten.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: Fügen Sie die erlaubten Ziele auf dieser Seite hinzu, aktivieren Sie „Zielhosts einschränken“ und übernehmen Sie die Änderung.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Sicherheit &amp; Zugriff</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Client-Zugriffsregeln und Zielport-Beschränkungen konfigurieren.</value></data>

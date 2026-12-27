@@ -29,7 +29,7 @@ Forward proxies can be abused to connect to internal services or send spam if un
 - **Limit**: ports alone do not stop an allowed client from reaching an internal host on an allowed port (PX-05). The optional host allow list below narrows that.
 
 ## 2a. Destination Host Allow List (optional)
-- **Enabled via Config**: `Security.DestinationHostRestrictionsEnabled = true` with entries in `Security.AllowedDestinationHosts`. Off by default; when off, behaviour is unchanged.
+- **Enabled via** the Security page of the management app, `printpilotproxy hosts`, or config: `Security.DestinationHostRestrictionsEnabled = true` with entries in `Security.AllowedDestinationHosts`. Off by default; when off, behaviour is unchanged.
 - **Behavior**: after the client ACL, authentication and port checks, a CONNECT or plain HTTP request is forwarded only if the host it names matches an entry: an exact host name, `*.example.com` (subdomains only), a single IP or a CIDR range. Anything else gets HTTP 403 and one `Proxy request denied: ... Destination host <host> is not allowed` warning line. Changes take effect on apply, without a proxy restart.
 - **What it is and is not**: the check is **name-based and not DNS-pinned**. It compares the host string the client sent (case-insensitive, punycode for internationalised names); the proxy then resolves that name itself to connect. Consequences:
   - A name entry allows whatever that name resolves to at the time. If an attacker controls DNS for an allowed name, or an allowed name resolves to an internal address, the tunnel goes there. Allow names whose DNS you trust.

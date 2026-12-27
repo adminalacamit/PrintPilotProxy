@@ -89,6 +89,9 @@
                                     <Style TargetType="{x:Type Border}">
                                         <Setter Property="Background" Value="{StaticResource WarningSurfaceBrush}" />
                                         <Style.Triggers>
+                                            <DataTrigger Binding="{Binding LevelBrushKey}" Value="InfoBrush">
+                                                <Setter Property="Background" Value="{StaticResource InfoSurfaceBrush}" />
+                                            </DataTrigger>
                                             <DataTrigger Binding="{Binding Passed}" Value="True">
                                                 <Setter Property="Background" Value="{StaticResource SuccessSurfaceBrush}" />
                                             </DataTrigger>
@@ -101,6 +104,10 @@
                                             <Setter Property="Text" Value="&#xE814;" />
                                             <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
                                             <Style.Triggers>
+                                                <DataTrigger Binding="{Binding LevelBrushKey}" Value="InfoBrush">
+                                                    <Setter Property="Text" Value="&#xE946;" />
+                                                    <Setter Property="Foreground" Value="{StaticResource InfoBrush}" />
+                                                </DataTrigger>
                                                 <DataTrigger Binding="{Binding Passed}" Value="True">
                                                     <Setter Property="Text" Value="&#xE73E;" />
                                                     <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
@@ -115,8 +122,29 @@
                                 <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
                                 <TextBlock Text="{Binding Description}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,4,0,7" TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding Message}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" />
-                                <Border Margin="0,9,0,0" Padding="10,7" Background="{StaticResource WarningSurfaceBrush}" CornerRadius="6" Visibility="{Binding Remediation, Converter={StaticResource StringToVisibilityConverter}}">
-                                    <TextBlock Text="{Binding Remediation}" Foreground="{StaticResource WarningBrush}" FontSize="12" TextWrapping="Wrap" />
+                                <Border Margin="0,9,0,0" Padding="10,7" CornerRadius="6" Visibility="{Binding Remediation, Converter={StaticResource StringToVisibilityConverter}}">
+                                    <Border.Style>
+                                        <Style TargetType="{x:Type Border}">
+                                            <Setter Property="Background" Value="{StaticResource WarningSurfaceBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding LevelBrushKey}" Value="InfoBrush">
+                                                    <Setter Property="Background" Value="{StaticResource InfoSurfaceBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Remediation}" FontSize="12" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+                                                <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding LevelBrushKey}" Value="InfoBrush">
+                                                        <Setter Property="Foreground" Value="{StaticResource InfoBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Border>
                             </StackPanel>
 
@@ -131,5 +159,112 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+
+        <!-- Destination host allow list -->
+        <Border Style="{StaticResource CardStyle}" DataContext="{Binding DestinationHosts}">
+            <StackPanel>
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="38" Height="38" Margin="0,0,12,0" Background="{StaticResource AccentSoftBrush}" CornerRadius="10" VerticalAlignment="Top">
+                        <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource AccentHoverBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{loc:Loc Key=Sec.Hosts.Title}" Style="{StaticResource SubheaderTextBlockStyle}" Margin="0" />
+                        <TextBlock Text="{loc:Loc Key=Sec.Hosts.Hint}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}">
+                    <StackPanel IsEnabled="{Binding IsLoaded}">
+                        <CheckBox Content="{loc:Loc Key=Sec.Hosts.Enable}" IsChecked="{Binding IsEnabled}" Margin="0,0,0,14" />
+
+                        <TextBlock Text="{loc:Loc Key=Sec.Hosts.Entry}" Style="{StaticResource FieldLabelTextBlockStyle}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding NewHost, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="smtp.example.com, *.example.com, 203.0.113.0/24"
+                                     AutomationProperties.Name="{loc:Loc Key=Sec.Hosts.Entry}"
+                                     Style="{StaticResource PlaceholderTextBoxStyle}">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding AddHostCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+                            <Button Grid.Column="1"
+                                    Margin="12,0,0,0"
+                                    Content="{loc:Loc Key=Action.Add}"
+                                    Command="{Binding AddHostCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </Grid>
+
+                        <!-- No inner scroll area: the page scrolls, so the mouse wheel keeps working over the list. -->
+                        <ItemsControl x:Name="HostList" ItemsSource="{Binding Hosts}" Focusable="False" Margin="0,10,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource InsetPanelStyle}" Margin="0,0,0,6" Padding="12,4,6,4">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding}" Style="{StaticResource MonospaceTextBlockStyle}" VerticalAlignment="Center" />
+                                            <Button Grid.Column="1"
+                                                    ToolTip="{loc:Loc Key=Cli.RemoveSelected}"
+                                                    AutomationProperties.Name="{loc:Loc Key=Cli.RemoveSelected}"
+                                                    AutomationProperties.HelpText="{Binding}"
+                                                    Command="{Binding DataContext.RemoveHostCommand, ElementName=HostList}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource IconButtonStyle}">
+                                                <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{StaticResource ErrorBrush}" />
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="{loc:Loc Key=Sec.Hosts.Msgs.EmptyList}"
+                                   Margin="0,4,0,0"
+                                   FontSize="12"
+                                   Foreground="{StaticResource WarningBrush}"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding ShowEmptyWarning, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Margin="0,10,0,0"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                        <Button Content="{loc:Loc Key=Action.Reload}"
+                                Command="{Binding LoadCommand}"
+                                Style="{StaticResource GhostButtonStyle}"
+                                Margin="0,0,10,0" />
+                        <Button Content="{loc:Loc Key=Action.Apply}"
+                                Command="{Binding ApplyCommand}"
+                                IsEnabled="{Binding IsLoaded}"
+                                Style="{StaticResource PrimaryButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>

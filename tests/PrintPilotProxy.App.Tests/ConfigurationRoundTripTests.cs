@@ -130,6 +130,35 @@ public class ConfigurationRoundTripTests
         vm.Dispose();
     }
 
+    [Fact]
+    public async Task SecurityPage_HostEditor_SavesTheEditedListAndKeepsOtherSettings()
+    {
+        var vm = new DestinationHostsViewModel(ServiceStub());
+        await Task.Delay(200);
+        vm.IsLoaded.Should().BeTrue(vm.StatusMessage);
+
+        vm.RemoveHostCommand.Execute("*.sendgrid.net");
+        vm.NewHost = "*.example.com";
+        vm.AddHostCommand.Execute(null);
+        await vm.ApplyCommand.ExecuteAsync(null);
+
+        vm.StatusIsError.Should().BeFalse(vm.StatusMessage);
+        var sent = SingleSent();
+        sent.Security.DestinationHostRestrictionsEnabled.Should().BeTrue();
+        sent.Security.AllowedDestinationHosts.Should().Equal("smtp.office365.com", "203.0.113.0/24", "*.example.com");
+        sent.ClientAccess.AllowedClients.Should().ContainSingle(c => c.IpOrCidr == "192.168.1.10");
+    }
+
+    [Fact]
+    public void WpfApp_GivesTheSecurityPageAHostEditor()
+    {
+        using var services = App.ConfigureServices();
+        var isService = (Microsoft.Extensions.DependencyInjection.IServiceProviderIsService)services
+            .GetService(typeof(Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))!;
+
+        isService.IsService(typeof(DestinationHostsViewModel)).Should().BeTrue();
+    }
+
     private sealed class InertTimer : IPollingTimer
     {
         public System.TimeSpan Interval { get; set; }

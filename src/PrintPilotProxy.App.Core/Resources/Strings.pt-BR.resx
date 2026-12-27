@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Opcionalmente, apenas hosts de destino específicos devem ser acessíveis pelo proxy.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Os destinos estão limitados a {0} entradas de host permitidas.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Os hosts de destino não estão restritos: um cliente permitido pode alcançar qualquer host, inclusive internos, em uma porta permitida.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opcional: liste os destinos permitidos em config.json (security.allowedDestinationHosts), defina security.destinationHostRestrictionsEnabled como true e reinicie o proxy.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opcional: adicione os destinos permitidos nesta página, ative "Restringir destinos" e aplique.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Segurança e Acesso</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configure regras de acesso de clientes e restrições de portas de destino.</value></data>
