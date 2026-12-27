@@ -63,6 +63,19 @@ Take your system from nothing installed to PrintPilot using the proxy with these
 7. **Start**: Start the proxy service.
 8. **Configure Client**: Configure your PrintPilot client to use the proxy server's IP and port.
 
+## Run with Docker
+
+The image is on Docker Hub: [adminalacamit/printpilot-proxy](https://hub.docker.com/r/adminalacamit/printpilot-proxy) (`linux/amd64` and `linux/arm64`). On a Linux server:
+
+```sh
+docker run -d --name printpilotproxy --restart unless-stopped \
+  --network host \
+  -v printpilotproxy-data:/data \
+  adminalacamit/printpilot-proxy:1.3.0
+```
+
+Before you start it, allow inbound TCP 3128 and UDP 37421 in the host firewall from your client network only. For Docker Desktop, Docker Compose and managing the container, see [docs/DOCKER.md](docs/DOCKER.md).
+
 ## Configuration Overview
 
 Configuration is stored in `C:\ProgramData\PrintPilotProxy\config.json` on Windows, `/etc/printpilotproxy/config.json` on Linux and `/Library/Application Support/PrintPilotProxy/config.json` on macOS. The local desktop app and CLI use the same service configuration.
