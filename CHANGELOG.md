@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- The Windows installer (MSI) and `deploy/Install-PrintPilotProxy.ps1` now also create a **PrintPilotProxy** desktop shortcut for all users that opens the management app. Uninstalling removes it.
+- Installing a Linux or macOS desktop archive now puts a **PrintPilotProxy** icon on the desktop of the user who ran `sudo ./install.sh`. Linux also gets an application menu entry, and the macOS app bundle now has an icon. Uninstalling removes them. Archives without the desktop app are unchanged.
+
 ## [1.3.0] - 2026-12-04
 
 - Publish the Windows x64 and Linux x64/ARM64 packages at version 1.3.0.

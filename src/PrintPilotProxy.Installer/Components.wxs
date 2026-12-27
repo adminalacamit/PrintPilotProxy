@@ -86,6 +86,17 @@
         <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
         <RegistryValue Root="HKCU" Key="Software\PrintPilotProxy" Name="InstalledShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
+
+      <!-- The package is perMachine, so DesktopFolder is the Public Desktop (all users). -->
+      <Component Id="DesktopShortcutComponent" Guid="B89F2A14-4321-4A56-9BDE-123456789031" Directory="DesktopFolder" Bitness="always64">
+        <Shortcut Id="AppDesktopShortcut"
+                  Name="PrintPilotProxy"
+                  Description="PrintPilotProxy Administration Application"
+                  Target="[INSTALLFOLDER]PrintPilotProxy.App.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\PrintPilotProxy" Name="InstalledDesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
     </ComponentGroup>
 
     <ComponentGroup Id="DataDirectoryComponents">

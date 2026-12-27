@@ -6,3 +6,5 @@
 *.sh text eol=lf
 deploy/linux/* text eol=lf
 deploy/macos/* text eol=lf
+# Must come after the deploy/macos rule: the last match wins.
+*.icns binary

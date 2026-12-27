@@ -14,5 +14,7 @@
     <StandardDirectory Id="ProgramMenuFolder">
       <Directory Id="ApplicationProgramsFolder" Name="PrintPilotProxy" />
     </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
   </Fragment>
 </Wix>

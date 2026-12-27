@@ -24,6 +24,7 @@ physical network adapter changes remain to be verified.
 | Program | `/opt/printpilotproxy/service`, `/opt/printpilotproxy/cli` | same |
 | Command | `/usr/local/bin/printpilotproxy` (symlink) | same |
 | Optional desktop app | `/opt/printpilotproxy/desktop/PrintPilotProxy.Desktop` | `/opt/printpilotproxy/desktop/PrintPilotProxy.app` |
+| Menu entry and desktop icon (desktop archive only) | `/usr/share/applications/printpilotproxy.desktop`, `printpilotproxy.desktop` in the installing user's desktop folder | `~/Desktop/PrintPilotProxy` (symlink) of the installing user |
 | Configuration | `/etc/printpilotproxy/config.json` | `/Library/Application Support/PrintPilotProxy/config.json` |
 | State (instance id, backups, secret key, engine files) | `/var/lib/printpilotproxy` (`backups/`, `secret.key`) | `/Library/Application Support/PrintPilotProxy/data`, `.../backups` |
 | Logs | `/var/log/printpilotproxy/service*.log` and the journal | `/Library/Logs/PrintPilotProxy` |
@@ -146,7 +147,8 @@ sudo /opt/printpilotproxy/uninstall.sh          # keeps configuration, state and
 sudo /opt/printpilotproxy/uninstall.sh --purge  # also deletes them and the printpilotproxy account
 ```
 
-Firewall openings you added are not removed.
+The application menu entry and the desktop icons that `install.sh` created are removed too. Firewall openings you added
+are not removed.
 
 ## The systemd unit
 
@@ -199,11 +201,19 @@ Extract the archive ending in `-desktop.tar.gz` for your platform and run its `s
 account to the `printpilotproxy` group as described above, then sign out and back in. Launch the console from that
 account's graphical session.
 
-- Linux. Run `/opt/printpilotproxy/desktop/PrintPilotProxy.Desktop`. Avalonia uses X11 or XWayland and installed system
+`install.sh` also puts a **PrintPilotProxy** icon on the desktop of the user who ran `sudo`. There is no desktop icon when
+it runs from a root login, when that user has no desktop folder, or when another item already has the name. The
+installation still succeeds. The users who got an icon are listed in `/opt/printpilotproxy/desktop-icon-users`, so that
+uninstalling can remove it.
+
+- Linux. Open **PrintPilotProxy** from the desktop or the application menu, or run
+  `/opt/printpilotproxy/desktop/PrintPilotProxy.Desktop`. If GNOME (Ubuntu) refuses to open the desktop icon, right-click
+  it and choose **Allow Launching**. Avalonia uses X11 or XWayland and installed system
   fonts. On a minimal Debian or Ubuntu desktop, install `libx11-6 libxrandr2 libxi6 libxcursor1 libice6 libsm6 libfontconfig1`
   and a font package. [Avalonia Linux guide](https://docs.avaloniaui.net/docs/platform-specific-guides/linux)
-- macOS. Run `open "/opt/printpilotproxy/desktop/PrintPilotProxy.app"`. Choose the archive for Intel (`osx-x64`) or
-  Apple Silicon (`osx-arm64`).
+- macOS. Open **PrintPilotProxy** from the desktop, or run `open "/opt/printpilotproxy/desktop/PrintPilotProxy.app"`. Choose the archive for Intel (`osx-x64`) or
+  Apple Silicon (`osx-arm64`). macOS privacy settings can block Terminal from the Desktop folder; the script then prints a
+  note and leaves out the icon.
 
 The console shows service health, network settings, the client list, logs, diagnostics and the destination host list.
 The Firewall page shows manual configuration on Linux and macOS. Settings changes use the same management channel

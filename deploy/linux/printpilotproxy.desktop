@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PrintPilotProxy
+Comment=Manage the PrintPilotProxy service
+Exec=/opt/printpilotproxy/desktop/PrintPilotProxy.Desktop
+Icon=/opt/printpilotproxy/desktop/printpilotproxy.png
+Terminal=false
+Categories=System;

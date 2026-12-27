@@ -18,6 +18,10 @@ readonly CLI_LINK="/usr/local/bin/printpilotproxy"
 readonly CONFIG_DIR="/etc/printpilotproxy"
 readonly STATE_DIR="/var/lib/printpilotproxy"
 readonly LOG_DIR="/var/log/printpilotproxy"
+readonly DESKTOP_BINARY="${PREFIX}/desktop/PrintPilotProxy.Desktop"
+readonly MENU_ENTRY="/usr/share/applications/printpilotproxy.desktop"
+# Users who got a desktop icon, one per line; uninstall.sh reads it.
+readonly ICON_USERS="${PREFIX}/desktop-icon-users"
 
 start_service=1
 
@@ -28,6 +32,74 @@ usage() {
 die() {
     echo "install.sh: $*" >&2
     exit 1
+}
+
+# Runs a fixed sh script as another user: $1 user, $2 home, $3 script, then its arguments. The home folder belongs to
+# that user, so root must never read, write or delete there itself (a planted symlink would redirect it). The user's
+# process gets a clean environment, no terminal and a time limit; callers only use its exit status.
+run_as_user() {
+    local user="$1" home="$2" script="$3" uid bus
+    local -a as_user
+    shift 3
+    if command -v runuser > /dev/null 2>&1; then
+        as_user=(runuser -u "${user}" --)
+    else
+        as_user=(sudo -u "${user}" --)
+    fi
+    uid="$(id -u "${user}")" || return 1
+    bus="/run/user/${uid}/bus"
+    [ -S "${bus}" ] || bus=""
+    (cd / && setsid -w "${as_user[@]}" env -i HOME="${home}" USER="${user}" LOGNAME="${user}" \
+        PATH=/usr/local/bin:/usr/bin:/bin ${bus:+"DBUS_SESSION_BUS_ADDRESS=unix:path=${bus}"} \
+        timeout 30 sh -c "${script}" sh "$@") > /dev/null 2>&1
+}
+
+# Run as the user, with the entry on stdin; $1 is the Exec line that marks a file as ours.
+# Exit status: 0 done, 10 no desktop folder, 11 the name is taken by something else, 12 done but not marked trusted.
+# shellcheck disable=SC2016 # expanded by the user's sh, not here
+readonly PLACE_ICON='
+desktop="$(xdg-user-dir DESKTOP)" || desktop=""
+[ -n "$desktop" ] || desktop="$HOME/Desktop"
+[ -d "$desktop" ] || exit 10
+if [ "$desktop" -ef "$HOME" ]; then exit 10; fi
+target="$desktop/printpilotproxy.desktop"
+if [ -e "$target" ] || [ -L "$target" ]; then
+    [ -f "$target" ] && [ ! -L "$target" ] && grep -qxF "$1" "$target" || exit 11
+fi
+new="$(mktemp "$desktop/.printpilotproxy.XXXXXX")" || exit 1
+if ! { cat > "$new" && chmod 0755 "$new" && mv -fT "$new" "$target"; }; then
+    rm -f "$new"
+    exit 1
+fi
+gio set "$target" metadata::trusted true || exit 12
+touch "$target"
+exit 0
+'
+
+# Application menu entry, and an icon on the desktop of the user who ran sudo. Never fails the installation.
+create_shortcuts() {
+    local entry="${source_dir}/printpilotproxy.desktop" account user uid home status=0
+    if ! { install -d -m 0755 "${MENU_ENTRY%/*}" && install -m 0644 -o root -g root "${entry}" "${MENU_ENTRY}"; } 2> /dev/null; then
+        echo "Note: the application menu entry could not be created."
+        return 0
+    fi
+    [ -n "${SUDO_USER:-}" ] || return 0
+    account="$(getent passwd "${SUDO_USER}")" || return 0
+    IFS=: read -r user _ uid _ _ home _ <<< "${account}"
+    if [ "${uid}" = 0 ] || [ -z "${home}" ]; then
+        return 0
+    fi
+    run_as_user "${user}" "${home}" "${PLACE_ICON}" "Exec=${DESKTOP_BINARY}" < "${MENU_ENTRY}" || status=$?
+    case "${status}" in
+        0) echo "Added a PrintPilotProxy icon to the desktop of ${user}." ;;
+        10) echo "Note: ${user} has no desktop folder, so no desktop icon was added; use the application menu."; return 0 ;;
+        11) echo "Note: the desktop of ${user} already has another printpilotproxy.desktop; it was left unchanged."; return 0 ;;
+        12) echo "Added a PrintPilotProxy icon to the desktop of ${user}. If it does not open: right-click > Allow Launching." ;;
+        *) echo "Note: the desktop icon for ${user} could not be created; use the application menu."; return 0 ;;
+    esac
+    if ! grep -qxF -- "${user}" "${ICON_USERS}" 2> /dev/null; then
+        echo "${user}" >> "${ICON_USERS}" || echo "Note: ${ICON_USERS} could not be written; uninstall will leave the desktop icon."
+    fi
 }
 
 while [ "$#" -gt 0 ]; do
@@ -75,10 +147,12 @@ staging="$(mktemp -d "${PREFIX}/.install.XXXXXX")"
 trap 'rm -rf "${staging}"' EXIT
 cp -R "${source_dir}/service" "${source_dir}/cli" "${staging}/"
 parts=(service cli docs)
+has_desktop=0
 if [ -f "${source_dir}/desktop/PrintPilotProxy.Desktop" ]; then
     cp -R "${source_dir}/desktop" "${staging}/"
     chmod 0755 "${staging}/desktop/PrintPilotProxy.Desktop"
     parts+=(desktop)
+    has_desktop=1
 fi
 install -d -m 0755 "${staging}/docs"
 for doc in docs/LINUX.md docs/CLI.md README.md LICENSE THIRD-PARTY-NOTICES.md; do
@@ -121,6 +195,11 @@ else
     install -d -o "${SERVICE_USER}" -g "${SERVICE_GROUP}" -m 0750 /run/printpilotproxy
     echo "systemd is not running on this system: the unit was copied to ${UNIT_PATH} but not enabled."
     echo "Start the service by hand as ${SERVICE_USER}: ${PREFIX}/service/PrintPilotProxy.Service"
+fi
+
+# 6. Menu entry and desktop icon, only from an archive with the desktop app.
+if [ "${has_desktop}" -eq 1 ]; then
+    create_shortcuts || true
 fi
 
 cat <<EOF

@@ -4,7 +4,7 @@ Uninstalls PrintPilotProxy
 
 .DESCRIPTION
 Stops and removes the Windows Service, deletes the application binaries from Program Files,
-removes the Start Menu shortcut, and cleans up the firewall rule.
+removes the Start Menu and desktop shortcuts, and cleans up the firewall rule.
 
 User configuration (ProgramData) is PRESERVED.
 #>
@@ -36,12 +36,14 @@ Write-Host "Cleaning up Windows Firewall rules..."
 netsh advfirewall firewall delete rule name="PrintPilotProxy" 2>$null
 netsh advfirewall firewall delete rule name="PrintPilotProxy Discovery (UDP-In)" 2>$null
 
-# 3. Remove Start Menu Shortcut
-Write-Host "Removing Start Menu shortcut..."
+# 3. Remove Start Menu and desktop shortcuts
+Write-Host "Removing Start Menu and desktop shortcuts..."
 $StartMenuPath = [Environment]::GetFolderPath('CommonStartMenu')
-$ShortcutPath = Join-Path $StartMenuPath "Programs\PrintPilotProxy.lnk"
-if (Test-Path $ShortcutPath) {
-    Remove-Item -Path $ShortcutPath -Force
+$DesktopPath = [Environment]::GetFolderPath('CommonDesktopDirectory')
+foreach ($ShortcutPath in @((Join-Path $StartMenuPath "Programs\PrintPilotProxy.lnk"), (Join-Path $DesktopPath "PrintPilotProxy.lnk"))) {
+    if (Test-Path $ShortcutPath) {
+        Remove-Item -Path $ShortcutPath -Force
+    }
 }
 
 # 4. Remove Binaries
