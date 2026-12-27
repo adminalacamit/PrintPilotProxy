@@ -13,8 +13,8 @@ namespace PrintPilotProxy.App.ViewModels;
 /// <summary>
 /// Editor for the destination host allow list (<c>Security.DestinationHostRestrictionsEnabled</c> and
 /// <c>Security.AllowedDestinationHosts</c>, PX-05): exact names, <c>*.domain</c> wildcards, IP addresses and CIDR
-/// ranges, matched on the host the client asks for. Shown on the desktop app's Security page; the WPF app has no UI
-/// for it (its pages send the list back unchanged).
+/// ranges, matched on the host the client asks for. Shown on the Security page of the WPF and Avalonia apps; the
+/// other pages send the list back unchanged.
 /// </summary>
 public partial class DestinationHostsViewModel : ObservableObject
 {

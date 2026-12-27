@@ -6,6 +6,16 @@
 - The Windows installer (MSI) and `deploy/Install-PrintPilotProxy.ps1` now also create a **PrintPilotProxy** desktop shortcut for all users that opens the management app. Uninstalling removes it.
 - Installing a Linux or macOS desktop archive now puts a **PrintPilotProxy** icon on the desktop of the user who ran `sudo ./install.sh`. Linux also gets an application menu entry, and the macOS app bundle now has an icon. Uninstalling removes them. Archives without the desktop app are unchanged.
 
+## [1.3.1] - 2026-12-27
+
+### Added
+- The Windows (WPF) app's Security page can now turn the destination host restriction on or off and edit its list (exact name, `*.domain`, IP, CIDR). Previously this needed the Avalonia app, the CLI or `config.json`.
+
+### Changed
+- The Windows app's title bar and scroll bars follow the dark theme. Info-level security checks use a blue info icon instead of the warning icon.
+- The SEC008 hint points to the editor on the Security page instead of `config.json`, and no longer asks for a proxy restart, which was never needed.
+- The Docker image is republished at 1.3.1 to keep versions in step. The service and CLI have no functional change since 1.3.0.
+
 ## [1.3.0] - 2026-12-04
 
 - Publish the Windows x64 and Linux x64/ARM64 packages at version 1.3.0.

@@ -21,7 +21,7 @@ public partial class SecurityViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _overallStatus = string.Empty;
     [ObservableProperty] private string _overallStatusBrushKey = "TextBrush";
 
-    /// <summary>The destination host allow list editor; null in the WPF app, which registers none.</summary>
+    /// <summary>The destination host allow list editor; null when the host registers none.</summary>
     public DestinationHostsViewModel? DestinationHosts { get; }
 
     public SecurityViewModel(IpcClientService ipc, DestinationHostsViewModel? destinationHosts = null)
