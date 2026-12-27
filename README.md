@@ -69,6 +69,9 @@ graph LR
 | **macOS** | Intel, Apple Silicon | launchd | Avalonia, optional `.app` bundle | [macOS](docs/LINUX.md#macos) |
 | **Docker** | amd64, arm64 | Non-root container | CLI only, persistent `/data` volume | [Docker](docs/DOCKER.md) |
 
+> [!NOTE]
+> **macOS:** release 1.3.0 has no macOS download, so [build the archive](docs/LINUX.md#building-the-archives) with `deploy/pack-unix.ps1`. The service (launchd), Gatekeeper and the desktop UI have not yet been verified on a real Mac.
+
 ## 🚀 Quick Start
 
 From nothing installed to PrintPilot using the proxy:
