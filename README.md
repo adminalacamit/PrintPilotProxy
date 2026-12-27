@@ -1,10 +1,24 @@
-# PrintPilotProxy
+<div align="center">
 
-PrintPilotProxy is a forward HTTP/HTTPS proxy designed to enable PrintPilot clients to communicate over restricted networks. It safely tunnels traffic through firewalls while providing granular access control, security auditing, and monitoring.
+# 🖨️ PrintPilotProxy
 
-## Why PrintPilotProxy?
+**A secure forward HTTP CONNECT proxy for PrintPilot clients on restricted networks**
 
-In highly secured environments (like hospitals or financial institutions), print clients often cannot connect directly to external mail/SMTP servers due to firewall restrictions. PrintPilotProxy solves this by acting as a secure intermediary.
+[![Release](https://img.shields.io/github/v/release/adminalacamit/PrintPilotProxy?style=flat-square)](https://github.com/adminalacamit/PrintPilotProxy/releases/latest)
+[![Docker](https://img.shields.io/docker/v/adminalacamit/printpilot-proxy?style=flat-square&logo=docker&logoColor=white&label=docker&sort=semver)](https://hub.docker.com/r/adminalacamit/printpilot-proxy)
+[![.NET 10](https://img.shields.io/badge/.NET-10%20LTS-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+
+[Why?](#-why-printpilotproxy) · [Features](#-features) · [Quick Start](#-quick-start) · [Docker](#-run-with-docker) · [Configuration](#%EF%B8%8F-configuration) · [Build](#%EF%B8%8F-building-from-source)
+
+</div>
+
+PrintPilotProxy lets PrintPilot clients communicate over restricted networks. It tunnels traffic through firewalls while providing granular access control, security auditing and monitoring.
+
+## 💡 Why PrintPilotProxy?
+
+In highly secured environments, such as hospitals or financial institutions, firewall rules often stop print clients from connecting directly to external mail/SMTP servers. PrintPilotProxy solves this by acting as a secure intermediary.
 
 ```mermaid
 graph LR
@@ -30,42 +44,51 @@ graph LR
     FW --> SMTP
 
     PC1 -.->|Direct Access Blocked ✕| FW
-    style FW fill:#f9f,stroke:#333,stroke-dasharray: 5 5
+    style Proxy fill:#2563eb,stroke:#1e40af,color:#fff
+    style FW fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-dasharray: 5 5
 ```
 
-## Features
+## ✨ Features
 
-- **Forward HTTP/HTTPS Proxy**: Tunnels traffic securely using CONNECT.
-- **Client Access Control (ACL)**: Restrict access by IP or CIDR ranges.
-- **Destination Port Restrictions**: Only allow connections to required ports (e.g., 80, 443).
-- **Background service**: Windows Service, systemd unit on Linux, launchd daemon on macOS.
-- **Desktop management**: WPF in the Windows installer and an Avalonia app for Windows, Linux and macOS. Both share the management logic and 13 interface languages.
-- **Command-line management**: Scriptable management on all three operating systems, with English help and `--json` output. See [docs/CLI.md](docs/CLI.md).
-- **Security Audits**: Automated checks to ensure your configuration is secure.
+| | Feature | What you get |
+|:-:|---|---|
+| 🔀 | **Forward HTTP/HTTPS proxy** | Tunnels traffic using `CONNECT`, without decrypting it |
+| 🛡️ | **Client access control** | Restrict access by IP address or CIDR range |
+| 🎯 | **Destination port restrictions** | Allow connections to required ports only (e.g. 80, 443) |
+| ⚙️ | **Background service** | Windows Service, systemd unit on Linux, launchd daemon on macOS |
+| 🖥️ | **Desktop management** | WPF in the Windows installer, Avalonia for Windows, Linux and macOS, in 13 languages |
+| ⌨️ | **Command-line management** | Scriptable, English help and `--json` output ([CLI guide](docs/CLI.md)) |
+| 🔍 | **Security audits** | Automated checks that your configuration is secure |
 
-## Supported Platforms
+## 🧩 Supported Platforms
 
-- **Windows** (x64): Windows Service, WPF desktop app and CLI. The Avalonia app can also be run from source.
-- **Linux** (x64, arm64): systemd service and CLI. The optional desktop archive includes the Avalonia app for an X11 or XWayland session. See [docs/LINUX.md](docs/LINUX.md).
-- **macOS** (Intel, Apple Silicon): launchd service and CLI, with an optional Avalonia `.app` bundle. See [docs/LINUX.md](docs/LINUX.md#macos).
-- **Docker**: Non-root Linux container image (`Dockerfile`, `deploy/docker/docker-compose.yml`) with Service + CLI and persistent `/data` volume. See [docs/DOCKER.md](docs/DOCKER.md).
+| Platform | Architectures | Service & CLI | Desktop app | Guide |
+|---|---|---|---|---|
+| **Windows** | x64 | Windows Service | WPF (Avalonia can also be run from source) | |
+| **Linux** | x64, arm64 | systemd | Avalonia, optional archive (X11 or XWayland) | [Linux](docs/LINUX.md) |
+| **macOS** | Intel, Apple Silicon | launchd | Avalonia, optional `.app` bundle | [macOS](docs/LINUX.md#macos) |
+| **Docker** | amd64, arm64 | Non-root container | CLI only, persistent `/data` volume | [Docker](docs/DOCKER.md) |
 
-## Quick Start
+> [!NOTE]
+> **macOS:** release 1.3.0 has no macOS download, so [build the archive](docs/LINUX.md#building-the-archives) with `deploy/pack-unix.ps1`. The service (launchd), Gatekeeper and the desktop UI have not yet been verified on a real Mac.
 
-Take your system from nothing installed to PrintPilot using the proxy with these simple steps:
+## 🚀 Quick Start
 
-1. **Install**: Download and install PrintPilotProxy on your intended proxy server.
-2. **Open App**: Launch the PrintPilotProxy Management application.
-3. **Select Interface**: Choose the network interface to bind the proxy to.
-4. **Config Port**: Ensure the port is set (default 3128).
-5. **Add Client IP**: Add the IP address of your PrintPilot PC to the Allowed Clients list.
-6. **Apply**: Save the configuration changes.
-7. **Start**: Start the proxy service.
-8. **Configure Client**: Configure your PrintPilot client to use the proxy server's IP and port.
+From nothing installed to PrintPilot using the proxy:
 
-## Run with Docker
+1. **Install** PrintPilotProxy on your proxy server ([latest release](https://github.com/adminalacamit/PrintPilotProxy/releases/latest)).
+2. **Open** the PrintPilotProxy Management application.
+3. **Select** the network interface the proxy should bind to.
+4. **Check** the port (default `3128`).
+5. **Apply** the changes and **start** the proxy service.
+6. **Configure** your PrintPilot client with the proxy server's IP and port, or let it find the proxy through LAN auto-discovery (UDP `37421`).
 
-The image is on Docker Hub: [adminalacamit/printpilot-proxy](https://hub.docker.com/r/adminalacamit/printpilot-proxy) (`linux/amd64` and `linux/arm64`). On a Linux server:
+> [!IMPORTANT]
+> New installations accept **all clients** (`AllowAll` mode). To limit access, switch to `AllowList` and add the IP address of each PrintPilot PC to the Allowed Clients list.
+
+## 🐳 Run with Docker
+
+The image is on Docker Hub as [`adminalacamit/printpilot-proxy`](https://hub.docker.com/r/adminalacamit/printpilot-proxy). On a Linux server:
 
 ```sh
 docker run -d --name printpilotproxy --restart unless-stopped \
@@ -74,37 +97,66 @@ docker run -d --name printpilotproxy --restart unless-stopped \
   adminalacamit/printpilot-proxy:1.3.0
 ```
 
-`1.3.0` is a fixed version and is recommended for servers. To always get the newest release, use `latest` instead: `adminalacamit/printpilot-proxy:latest`.
+> [!TIP]
+> `1.3.0` is a fixed version and is recommended for servers. To always get the newest release, use `adminalacamit/printpilot-proxy:latest`.
 
-Before you start it, allow inbound TCP 3128 and UDP 37421 in the host firewall from your client network only. For Docker Desktop, Docker Compose and managing the container, see [docs/DOCKER.md](docs/DOCKER.md).
+> [!WARNING]
+> Before you start it, allow inbound TCP `3128` and UDP `37421` in the host firewall **from your client network only**.
 
-## Configuration Overview
+For Docker Desktop, Docker Compose and managing the container, see the [Docker guide](docs/DOCKER.md).
 
-Configuration is stored in `C:\ProgramData\PrintPilotProxy\config.json` on Windows, `/etc/printpilotproxy/config.json` on Linux and `/Library/Application Support/PrintPilotProxy/config.json` on macOS. The local desktop app and CLI use the same service configuration.
+## 🗂️ Configuration
 
-On a headless Linux server: `sudo ./install.sh` from the release archive, then `printpilotproxy clients add <client-ip>` and `printpilotproxy status` ([walkthrough](docs/LINUX.md#headless-linux-server-walkthrough)).
+The local desktop app and CLI use the same service configuration:
 
-## Proxy Engine
+| Platform | Configuration file |
+|---|---|
+| Windows | `C:\ProgramData\PrintPilotProxy\config.json` |
+| Linux | `/etc/printpilotproxy/config.json` |
+| macOS | `/Library/Application Support/PrintPilotProxy/config.json` |
 
-PrintPilotProxy uses the **Unobtanium Web Proxy** engine. After evaluating alternatives like Titanium, YARP, and FiddlerCore, Unobtanium was selected for its robust MITM capabilities and straightforward configuration, though we disable interception for PrintPilotProxy.
+<details>
+<summary><b>Headless Linux server</b></summary>
 
-## Integration
+<br>
 
-Configure your PrintPilot clients to use the proxy server's IP and port (default 3128) or use LAN Auto-Discovery (UDP 37421).
+Run the installer from the release archive, then add a client and check the status:
 
-## Building from Source
+```sh
+sudo ./install.sh
+printpilotproxy clients add <client-ip>
+printpilotproxy status
+```
 
-1. Clone the repository.
-2. Build solution: `dotnet build PrintPilotProxy.sln`
-3. Run tests: `dotnet test PrintPilotProxy.sln`
+See the [full walkthrough](docs/LINUX.md#headless-linux-server-walkthrough).
 
-*(Note: Always specify `PrintPilotProxy.sln` to prevent MSBuild `MSB1011` ambiguity between `.sln` and `.slnx` files).*
+</details>
 
+<details>
+<summary><b>Proxy engine</b></summary>
 
-## Contributing
+<br>
 
-Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.
+PrintPilotProxy uses the **Unobtanium Web Proxy** engine, chosen for its native .NET API, robust connection handling and lightweight footprint. TLS interception is disabled. See [Architecture](docs/ARCHITECTURE.md) and [Security](docs/SECURITY.md).
 
-## License
+</details>
 
-This project is licensed under the MIT License. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for details on third-party dependencies.
+## 🛠️ Building from Source
+
+Clone the repository, then:
+
+```sh
+dotnet build PrintPilotProxy.sln
+dotnet test PrintPilotProxy.sln
+```
+
+> [!NOTE]
+> Always name `PrintPilotProxy.sln` to prevent the MSBuild `MSB1011` ambiguity between `.sln` and `.slnx` files.
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE). See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for third-party dependencies.
