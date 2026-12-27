@@ -1,10 +1,14 @@
 # Changelog
 
-## [Unreleased]
+## [1.4.1] - 2026-12-27
 
 ### Added
 - The Windows installer (MSI) and `deploy/Install-PrintPilotProxy.ps1` now also create a **PrintPilotProxy** desktop shortcut for all users that opens the management app. Uninstalling removes it.
 - Installing a Linux or macOS desktop archive now puts a **PrintPilotProxy** icon on the desktop of the user who ran `sudo ./install.sh`. Linux also gets an application menu entry, and the macOS app bundle now has an icon. Uninstalling removes them. Archives without the desktop app are unchanged.
+
+### Changed
+- The Allowed Clients page is now called **Permissions**, because it holds both the allowed clients and the allowed destinations.
+- The destination host list editor moved from the Security page to the Permissions page in both the WPF and Avalonia apps. The Security page now only reports the audit, and its SEC008 hint points to the new place.
 
 ## [1.3.1] - 2026-12-27
 

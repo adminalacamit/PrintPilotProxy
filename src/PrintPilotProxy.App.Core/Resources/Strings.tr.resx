@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Gösterge Paneli</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Ağ Ayarları</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>İzin Verilen İstemciler</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>İzinler</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Güvenlik Duvarı</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Hizmet</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Günlükler</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Yapılandırma başarıyla uygulandı. Proxy yeni ayarlarla yeniden başlatıldı.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Uygulama başarısız: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Beklenmeyen hata: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>İzin Verilen İstemciler</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>İzinler</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>İstemci Erişim Modu</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Tüm istemcilere izin ver  —  herhangi bir erişilebilir IP proxy&apos;yi kullanabilir</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Tümüne izin ver&apos; kullanışlıdır, ancak ağdaki herhangi bir cihaz bu proxy&apos;yi kullanabilir.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>İsteğe bağlı olarak proxy üzerinden yalnızca belirli hedef sunuculara erişilebilmeli.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Hedefler {0} izinli sunucu girdisiyle sınırlandı.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Hedef sunucular kısıtlanmıyor: izinli bir istemci, izinli bir portta iç ağdakiler dahil her sunucuya erişebilir.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>İsteğe bağlı: izinli hedefleri bu sayfada ekleyin, "Hedefleri kısıtla" seçeneğini açın ve uygulayın.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>İsteğe bağlı: izinli hedefleri İzinler sayfasında ekleyin, "Hedefleri kısıtla" seçeneğini açın ve uygulayın.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Güvenlik &amp; Erişim</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>İstemci erişim kurallarını ve hedef port kısıtlamalarını yapılandırın.</value></data>
@@ -407,7 +407,7 @@
   <data name="Fw.NotManagedText" xml:space="preserve"><value>İşletim sisteminin güvenlik duvarında istemci ağları için TCP {0} ve UDP {1} bağlantılarına izin verin.</value></data>
   <data name="Fw.CopyCommands" xml:space="preserve"><value>Komutları kopyala</value></data>
   <data name="Fw.Msgs.CommandsCopied" xml:space="preserve"><value>Güvenlik duvarı komutları kopyalandı.</value></data>
-  <data name="Sec.Hosts.Title" xml:space="preserve"><value>İzin verilen hedefler</value></data>
+  <data name="Sec.Hosts.Title" xml:space="preserve"><value>İzin Verilen Hedefler</value></data>
   <data name="Sec.Hosts.Enable" xml:space="preserve"><value>Hedefleri kısıtla</value></data>
   <data name="Sec.Hosts.Hint" xml:space="preserve"><value>İstekteki hedefle eşleşir. Ad, joker karakterli alan adı, IP adresi veya CIDR aralığı girebilirsiniz.</value></data>
   <data name="Sec.Hosts.Entry" xml:space="preserve"><value>Hedef veya ağ</value></data>

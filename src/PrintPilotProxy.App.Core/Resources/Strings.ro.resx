@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Panou de control</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Setări de rețea</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Clienți autorizați</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Permisiuni</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Paravan de protecție</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Serviciu</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Jurnale</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Configurația a fost aplicată cu succes. Proxy-ul repornește cu noile setări.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Aplicarea a eșuat: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Eroare neașteptată: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Clienți autorizați</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Permisiuni</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Mod de acces clienți</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Permite tuturor clienților  —  orice adresă IP accesibilă poate folosi proxy-ul</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Permite tuturor&apos; este comod, dar orice dispozitiv din rețea poate folosi acest proxy.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Opțional, prin proxy ar trebui să fie accesibile doar anumite gazde de destinație.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Destinațiile sunt limitate la {0} intrări de gazdă permise.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Gazdele de destinație nu sunt restricționate: un client permis poate ajunge la orice gazdă, inclusiv interne, pe un port permis.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opțional: adăugați destinațiile permise pe această pagină, activați „Restricționează destinațiile” și aplicați.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opțional: adăugați destinațiile permise pe pagina „Permisiuni”, activați „Restricționează destinațiile” și aplicați.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Securitate și acces</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configurați regulile de acces client și restricțiile de porturi destinație.</value></data>

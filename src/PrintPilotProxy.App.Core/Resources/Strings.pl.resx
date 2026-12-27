@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Panel główny</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Ustawienia sieci</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Dozwoleni klienci</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Uprawnienia</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Zapora sieciowa</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Usługa</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Dzienniki</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Konfiguracja zastosowana pomyślnie. Proxy uruchomione ponownie z nowymi ustawieniami.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Zastosowanie nie powiodło się: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Nieoczekiwany błąd: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Dozwoleni klienci</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Uprawnienia</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Tryb dostępu klientów</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Zezwalaj wszystkim klientom  —  każdy osiągalny adres IP może używać proxy</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Zezwalaj wszystkim&apos; jest wygodne, ale każde urządzenie w sieci może używać tego proxy.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Opcjonalnie przez serwer proxy powinny być osiągalne tylko określone hosty docelowe.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Miejsca docelowe są ograniczone do {0} dozwolonych wpisów hostów.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Hosty docelowe nie są ograniczone: dozwolony klient może połączyć się z dowolnym hostem, także wewnętrznym, na dozwolonym porcie.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opcjonalnie: dodaj dozwolone miejsca docelowe na tej stronie, włącz opcję „Ogranicz hosty docelowe” i zastosuj zmianę.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Opcjonalnie: dodaj dozwolone miejsca docelowe na stronie „Uprawnienia”, włącz opcję „Ogranicz hosty docelowe” i zastosuj zmianę.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Bezpieczeństwo i dostęp</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Skonfiguruj reguły dostępu klientów i ograniczenia portów docelowych.</value></data>

@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Tableau de bord</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Paramètres réseau</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Clients autorisés</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Autorisations</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Pare-feu</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Service</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Journaux</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Configuration appliquée avec succès. Le proxy a redémarré avec les nouveaux paramètres.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Échec de l&apos;application : {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Erreur inattendue : {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Clients autorisés</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Autorisations</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Mode d&apos;accès client</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Autoriser tous les clients  —  toute IP joignable peut utiliser le proxy</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ « Autoriser tous » est pratique, mais tout appareil du réseau peut utiliser ce proxy.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Facultatif : seuls certains hôtes de destination devraient être accessibles via le proxy.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Les destinations sont limitées à {0} entrées d&apos;hôte autorisées.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Les hôtes de destination ne sont pas restreints : un client autorisé peut joindre n&apos;importe quel hôte, y compris interne, sur un port autorisé.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Facultatif : ajoutez les destinations autorisées sur cette page, activez « Restreindre les hôtes de destination », puis appliquez.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Facultatif : ajoutez les destinations autorisées sur la page « Autorisations », activez « Restreindre les hôtes de destination », puis appliquez.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Sécurité et accès</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configurer les règles d&apos;accès client et les restrictions de port de destination.</value></data>

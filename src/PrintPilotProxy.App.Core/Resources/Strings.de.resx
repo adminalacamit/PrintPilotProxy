@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Netzwerkeinstellungen</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Zugelassene Clients</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Berechtigungen</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Firewall</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Dienst</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Protokolle</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Konfiguration erfolgreich übernommen. Der Proxy wurde mit den neuen Einstellungen neu gestartet.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Übernahme fehlgeschlagen: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Unerwarteter Fehler: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Zugelassene Clients</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Berechtigungen</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Client-Zugriffsmodus</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Alle Clients zulassen  —  jede erreichbare IP kann den Proxy nutzen</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ „Alle zulassen&quot; ist bequem, aber jedes Gerät im Netzwerk kann diesen Proxy verwenden.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Optional sollten über den Proxy nur bestimmte Zielhosts erreichbar sein.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Ziele sind auf {0} erlaubte Host-Einträge beschränkt.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Zielhosts sind nicht eingeschränkt: Ein zugelassener Client kann über einen erlaubten Port jeden Host erreichen, auch interne.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: Fügen Sie die erlaubten Ziele auf dieser Seite hinzu, aktivieren Sie „Zielhosts einschränken“ und übernehmen Sie die Änderung.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optional: Fügen Sie die erlaubten Ziele auf der Seite „Berechtigungen“ hinzu, aktivieren Sie „Zielhosts einschränken“ und übernehmen Sie die Änderung.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Sicherheit &amp; Zugriff</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Client-Zugriffsregeln und Zielport-Beschränkungen konfigurieren.</value></data>

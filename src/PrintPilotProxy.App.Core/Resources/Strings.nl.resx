@@ -15,7 +15,7 @@
 <data name="Common.Milliseconds" xml:space="preserve"><value>{0} ms</value></data>
 <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
 <data name="Nav.NetworkSettings" xml:space="preserve"><value>Netwerkinstellingen</value></data>
-<data name="Nav.AllowedClients" xml:space="preserve"><value>Toegestane clients</value></data>
+<data name="Nav.AllowedClients" xml:space="preserve"><value>Machtigingen</value></data>
 <data name="Nav.Firewall" xml:space="preserve"><value>Firewall</value></data>
 <data name="Nav.Service" xml:space="preserve"><value>Service</value></data>
 <data name="Nav.Logs" xml:space="preserve"><value>Logs</value></data>
@@ -75,7 +75,7 @@
 <data name="Net.Msgs.Applied" xml:space="preserve"><value>Configuratie succesvol toegepast. Proxy is herstart met de nieuwe instellingen.</value></data>
 <data name="Net.Msgs.ApplyFailed" xml:space="preserve"><value>Toepassen mislukt: {0}</value></data>
 <data name="Net.Msgs.UnexpectedError" xml:space="preserve"><value>Onverwachte fout: {0}</value></data>
-<data name="Page.AllowedClients" xml:space="preserve"><value>Toegestane clients</value></data>
+<data name="Page.AllowedClients" xml:space="preserve"><value>Machtigingen</value></data>
 <data name="Cli.ClientAccessMode" xml:space="preserve"><value>Clienttoegangsmodus</value></data>
 <data name="Cli.AllowAllWithHint" xml:space="preserve"><value>●  Alle clients toestaan  —  elk bereikbaar IP-adres mag de proxy gebruiken</value></data>
 <data name="Cli.AllowAllHint" xml:space="preserve"><value>⚠ &apos;Alles toestaan&apos; is handig, maar elk apparaat op het netwerk kan deze proxy gebruiken.</value></data>
@@ -270,7 +270,7 @@
 <data name="Sec.Check.Sec008.Desc" xml:space="preserve"><value>Optioneel zouden via de proxy alleen bepaalde doelhosts bereikbaar moeten zijn.</value></data>
 <data name="Sec.Check.Sec008.MsgPass" xml:space="preserve"><value>Bestemmingen zijn beperkt tot {0} toegestane hostvermeldingen.</value></data>
 <data name="Sec.Check.Sec008.MsgOff" xml:space="preserve"><value>Doelhosts zijn niet beperkt: een toegestane client kan via een toegestane poort elke host bereiken, ook interne.</value></data>
-<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optioneel: voeg de toegestane bestemmingen toe op deze pagina, schakel "Doelhosts beperken" in en pas de wijziging toe.</value></data>
+<data name="Sec.Check.Sec008.FixOff" xml:space="preserve"><value>Optioneel: voeg de toegestane bestemmingen toe op de pagina "Machtigingen", schakel "Doelhosts beperken" in en pas de wijziging toe.</value></data>
 
   <data name="Net.SecurityAndAccess" xml:space="preserve"><value>Beveiliging &amp; Toegang</value></data>
   <data name="Net.SecurityAndAccessDesc" xml:space="preserve"><value>Configureer regels voor clienttoegang en bestemmingspoortbeperkingen.</value></data>

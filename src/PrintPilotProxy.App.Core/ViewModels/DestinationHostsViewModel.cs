@@ -13,7 +13,7 @@ namespace PrintPilotProxy.App.ViewModels;
 /// <summary>
 /// Editor for the destination host allow list (<c>Security.DestinationHostRestrictionsEnabled</c> and
 /// <c>Security.AllowedDestinationHosts</c>, PX-05): exact names, <c>*.domain</c> wildcards, IP addresses and CIDR
-/// ranges, matched on the host the client asks for. Shown on the Security page of the WPF and Avalonia apps; the
+/// ranges, matched on the host the client asks for. Shown on the Permissions page of the WPF and Avalonia apps; the
 /// other pages send the list back unchanged.
 /// </summary>
 public partial class DestinationHostsViewModel : ObservableObject
@@ -35,9 +35,6 @@ public partial class DestinationHostsViewModel : ObservableObject
 
     /// <summary>On with no entries refuses every tunnel; the validator rejects it, so the page warns before Apply.</summary>
     public bool ShowEmptyWarning => IsEnabled && HostCount == 0;
-
-    /// <summary>Raised after the service accepted a change, so the security audit can run again.</summary>
-    public event EventHandler? Applied;
 
     public DestinationHostsViewModel(IpcClientService ipc)
     {
@@ -154,7 +151,6 @@ public partial class DestinationHostsViewModel : ObservableObject
             if (success)
             {
                 SetStatus(LocalizationService.Instance["Sec.Hosts.Msgs.Saved"], isError: false);
-                Applied?.Invoke(this, EventArgs.Empty);
             }
             else
             {

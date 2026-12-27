@@ -131,7 +131,7 @@ public class ConfigurationRoundTripTests
     }
 
     [Fact]
-    public async Task SecurityPage_HostEditor_SavesTheEditedListAndKeepsOtherSettings()
+    public async Task AllowedClientsPage_HostEditor_SavesTheEditedListAndKeepsOtherSettings()
     {
         var vm = new DestinationHostsViewModel(ServiceStub());
         await Task.Delay(200);
@@ -150,13 +150,15 @@ public class ConfigurationRoundTripTests
     }
 
     [Fact]
-    public void WpfApp_GivesTheSecurityPageAHostEditor()
+    public void WpfApp_GivesTheAllowedClientsPageAHostEditor()
     {
         using var services = App.ConfigureServices();
         var isService = (Microsoft.Extensions.DependencyInjection.IServiceProviderIsService)services
             .GetService(typeof(Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))!;
 
         isService.IsService(typeof(DestinationHostsViewModel)).Should().BeTrue();
+        typeof(AllowedClientsViewModel).GetConstructors().Single().GetParameters()
+            .Should().Contain(p => p.ParameterType == typeof(DestinationHostsViewModel));
     }
 
     private sealed class InertTimer : IPollingTimer
