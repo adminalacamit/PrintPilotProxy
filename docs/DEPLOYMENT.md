@@ -21,7 +21,7 @@ PrintPilotProxy provides two release options for 64-bit Windows systems (Windows
    * Install application binaries to `C:\Program Files\PrintPilotProxy\`
    * Create application data directories in `C:\ProgramData\PrintPilotProxy\`
    * Register and start the `PrintPilotProxy` Windows Service automatically, with service recovery set to restart the service after 60 seconds on the first, second and later failures (failure count reset after one day), the same as `deploy/Install-PrintPilotProxy.ps1`
-   * Create a Start Menu shortcut named **PrintPilotProxy** targeting the WPF Administration UI.
+   * Create a Start Menu shortcut and a desktop shortcut for all users (Public Desktop), both named **PrintPilotProxy** and targeting the WPF Administration UI.
 
 **Quiet / Unattended Installation (Sysadmins):**
 ```cmd
@@ -138,7 +138,7 @@ msiexec.exe /x {<PSChildName from above>} /qn
 **Removed during Uninstall:**
 * `C:\Program Files\PrintPilotProxy\` (All binaries, libraries, and app files)
 * **PrintPilotProxy** Windows Service registration (`sc.exe delete PrintPilotProxy`)
-* Start Menu shortcut (`PrintPilotProxy`)
+* Start Menu and desktop shortcuts (`PrintPilotProxy`)
 * Managed Windows Firewall rules (`PrintPilotProxy` and `PrintPilotProxy Discovery (UDP-In)`), deleted by name
 * `C:\ProgramData\PrintPilotProxy\` directory (configuration, logs, backups)
 

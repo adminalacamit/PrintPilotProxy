@@ -13,6 +13,9 @@ readonly PREFIX="/opt/printpilotproxy"
 readonly UNIT_NAME="printpilotproxy.service"
 readonly UNIT_PATH="/etc/systemd/system/${UNIT_NAME}"
 readonly CLI_LINK="/usr/local/bin/printpilotproxy"
+readonly DESKTOP_BINARY="${PREFIX}/desktop/PrintPilotProxy.Desktop"
+readonly MENU_ENTRY="/usr/share/applications/printpilotproxy.desktop"
+readonly ICON_USERS="${PREFIX}/desktop-icon-users"
 
 purge=0
 
@@ -23,6 +26,52 @@ usage() {
 die() {
     echo "uninstall.sh: $*" >&2
     exit 1
+}
+
+# Runs a fixed sh script as another user: $1 user, $2 home, $3 script, then its arguments. The home folder belongs to
+# that user, so root must never read, write or delete there itself (a planted symlink would redirect it). The user's
+# process gets a clean environment, no terminal and a time limit; callers only use its exit status.
+run_as_user() {
+    local user="$1" home="$2" script="$3" uid bus
+    local -a as_user
+    shift 3
+    if command -v runuser > /dev/null 2>&1; then
+        as_user=(runuser -u "${user}" --)
+    else
+        as_user=(sudo -u "${user}" --)
+    fi
+    uid="$(id -u "${user}")" || return 1
+    bus="/run/user/${uid}/bus"
+    [ -S "${bus}" ] || bus=""
+    (cd / && setsid -w "${as_user[@]}" env -i HOME="${home}" USER="${user}" LOGNAME="${user}" \
+        PATH=/usr/local/bin:/usr/bin:/bin ${bus:+"DBUS_SESSION_BUS_ADDRESS=unix:path=${bus}"} \
+        timeout 30 sh -c "${script}" sh "$@") > /dev/null 2>&1
+}
+
+# Run as the user; deletes the icon only if it is a regular file with our Exec line ($1).
+# shellcheck disable=SC2016 # expanded by the user's sh, not here
+readonly REMOVE_ICON='
+desktop="$(xdg-user-dir DESKTOP)" || desktop=""
+for folder in "$desktop" "$HOME/Desktop"; do
+    target="$folder/printpilotproxy.desktop"
+    if [ -n "$folder" ] && [ -f "$target" ] && [ ! -L "$target" ] && grep -qxF "$1" "$target"; then
+        rm -f "$target" || exit 1
+    fi
+done
+exit 0
+'
+
+# Removes the desktop icons install.sh recorded. Never fails the removal.
+remove_desktop_icons() {
+    local recorded account user home
+    [ -f "${ICON_USERS}" ] || return 0
+    while IFS= read -r recorded; do
+        [ -n "${recorded}" ] || continue
+        account="$(getent passwd "${recorded}")" || continue
+        IFS=: read -r user _ _ _ _ home _ <<< "${account}"
+        run_as_user "${user}" "${home}" "${REMOVE_ICON}" "Exec=${DESKTOP_BINARY}" < /dev/null \
+            || echo "Note: the desktop icon of ${user} could not be removed."
+    done < "${ICON_USERS}"
 }
 
 while [ "$#" -gt 0 ]; do
@@ -47,6 +96,9 @@ fi
 if [ -L "${CLI_LINK}" ]; then
     rm -f "${CLI_LINK}"
 fi
+
+rm -f "${MENU_ENTRY}" || true
+remove_desktop_icons || true
 
 # The script itself lives in ${PREFIX}; bash has already read it, so removing the folder is safe.
 rm -rf "${PREFIX:?}"

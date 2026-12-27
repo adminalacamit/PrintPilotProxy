@@ -4,7 +4,7 @@ Installs PrintPilotProxy from an extracted release ZIP (the version is the one t
 
 .DESCRIPTION
 This script copies the compiled binaries to Program Files, creates the ProgramData configuration directory,
-installs the background Windows Service, and creates a Start Menu shortcut for the management application.
+installs the background Windows Service, and creates Start Menu and desktop shortcuts (all users) for the management application.
 
 .NOTES
 Requires Administrator Privileges.
@@ -114,19 +114,21 @@ if (Test-Path $ServiceExe) {
     Start-Service -Name $ServiceName
 }
 
-# 5. Create Start Menu Shortcut
-Write-Host "Creating Start Menu shortcut..."
+# 5. Create Start Menu and desktop shortcuts (all users)
+Write-Host "Creating Start Menu and desktop shortcuts..."
 $StartMenuPath = [Environment]::GetFolderPath('CommonStartMenu')
-$ShortcutPath = Join-Path $StartMenuPath "Programs\PrintPilotProxy.lnk"
+$DesktopPath = [Environment]::GetFolderPath('CommonDesktopDirectory')
 $WshShell = New-Object -comObject WScript.Shell
-$Shortcut = $WshShell.CreateShortcut($ShortcutPath)
-$Shortcut.TargetPath = Join-Path $InstallDir "PrintPilotProxy.App.exe"
-$Shortcut.WorkingDirectory = $InstallDir
-$Shortcut.Description = "PrintPilotProxy Management Application"
-$Shortcut.Save()
+foreach ($ShortcutPath in @((Join-Path $StartMenuPath "Programs\PrintPilotProxy.lnk"), (Join-Path $DesktopPath "PrintPilotProxy.lnk"))) {
+    $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
+    $Shortcut.TargetPath = Join-Path $InstallDir "PrintPilotProxy.App.exe"
+    $Shortcut.WorkingDirectory = $InstallDir
+    $Shortcut.Description = "PrintPilotProxy Management Application"
+    $Shortcut.Save()
+}
 
 Write-Host ""
 Write-Host "PrintPilotProxy installed successfully!" -ForegroundColor Green
-Write-Host "You can now open 'PrintPilotProxy' from the Start Menu to configure allowed clients." -ForegroundColor Yellow
+Write-Host "You can now open 'PrintPilotProxy' from the desktop or the Start Menu to configure allowed clients." -ForegroundColor Yellow
 Write-Host ""
 Pause

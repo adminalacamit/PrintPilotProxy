@@ -112,6 +112,13 @@ foreach ($rid in $RuntimeIdentifiers) {
             $plist = [IO.File]::ReadAllText((Join-Path $rootDir "deploy/macos/Desktop.Info.plist"))
             $plistPath = Join-Path $desktopDir "PrintPilotProxy.app/Contents/Info.plist"
             [IO.File]::WriteAllText($plistPath, $plist.Replace("__VERSION__", $Version))
+            $resources = New-Item (Join-Path $desktopDir "PrintPilotProxy.app/Contents/Resources") -ItemType Directory -Force
+            Copy-Item (Join-Path $rootDir "deploy/macos/app.icns") $resources
+        } else {
+            # The entry goes in the package root: in desktop/ its name would collide with the executable
+            # PrintPilotProxy.Desktop on a case-insensitive file system.
+            Copy-Item (Join-Path $rootDir "deploy/linux/printpilotproxy.desktop") $stage
+            Copy-Item (Join-Path $rootDir "src/PrintPilotProxy.App/Resources/app.png") (Join-Path $desktopDir "printpilotproxy.png")
         }
     }
 
@@ -128,7 +135,7 @@ foreach ($rid in $RuntimeIdentifiers) {
     Copy-Item (Join-Path $rootDir "README.md"), (Join-Path $rootDir "LICENSE"), (Join-Path $rootDir "THIRD-PARTY-NOTICES.md") $stage
 
     # Shell scripts and units must not carry CRLF, whatever the checkout did.
-    Get-ChildItem $stage -File | Where-Object { $_.Extension -in ".sh", ".service", ".plist" } | ForEach-Object {
+    Get-ChildItem $stage -File | Where-Object { $_.Extension -in ".sh", ".service", ".plist", ".desktop" } | ForEach-Object {
         $text = [System.IO.File]::ReadAllText($_.FullName).Replace("`r`n", "`n")
         [System.IO.File]::WriteAllText($_.FullName, $text, [System.Text.UTF8Encoding]::new($false))
     }

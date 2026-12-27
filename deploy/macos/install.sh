@@ -17,6 +17,9 @@ readonly PLIST="/Library/LaunchDaemons/${LABEL}.plist"
 readonly CLI_LINK="/usr/local/bin/printpilotproxy"
 readonly APP_DIR="/Library/Application Support/PrintPilotProxy"
 readonly LOG_DIR="/Library/Logs/PrintPilotProxy"
+readonly DESKTOP_APP="${PREFIX}/desktop/PrintPilotProxy.app"
+# Users who got a desktop icon, one per line; --uninstall reads it.
+readonly ICON_USERS="${PREFIX}/desktop-icon-users"
 
 mode="install"
 purge=0
@@ -47,6 +50,67 @@ free_id() {
     echo "${id}"
 }
 
+# Runs a fixed sh script as another user: $1 user, $2 script. The home folder belongs to that user, so root must never
+# read, write or delete there itself (a planted symlink would redirect it).
+run_as_user() {
+    local user="$1" script="$2" home
+    # dscl puts a value with spaces on its own line, indented by one space.
+    home="$(dscl /Search -read "/Users/${user}" NFSHomeDirectory 2> /dev/null \
+        | sed -n -e 's/^NFSHomeDirectory://' -e 's/^ //' -e '/./p')" || return 1
+    home="${home%%$'\n'*}"
+    [ -n "${home}" ] || return 1
+    (cd / && sudo -u "${user}" /usr/bin/env -i HOME="${home}" PATH=/usr/bin:/bin \
+        /bin/sh -c "${script}" sh "${DESKTOP_APP}") < /dev/null > /dev/null 2>&1
+}
+
+# The icon is a symlink, which Finder shows with the icon of the app it points to. It has no .app suffix because
+# Finder labels a link with its own file name.
+# Exit status: 0 done, 10 no desktop folder, 11 the name is taken by something else.
+# shellcheck disable=SC2016 # expanded by the user's sh, not here
+readonly PLACE_ICON='
+link="$HOME/Desktop/PrintPilotProxy"
+[ -d "$HOME/Desktop" ] || exit 10
+if [ -L "$link" ] && [ "$(readlink "$link")" = "$1" ]; then exit 0; fi
+if [ -e "$link" ] || [ -L "$link" ]; then exit 11; fi
+ln -s "$1" "$link" || exit 1
+'
+# shellcheck disable=SC2016 # expanded by the user's sh, not here
+readonly REMOVE_ICON='
+link="$HOME/Desktop/PrintPilotProxy"
+if [ -L "$link" ] && [ "$(readlink "$link")" = "$1" ]; then rm -f "$link" || exit 1; fi
+exit 0
+'
+
+# Puts an icon on the desktop of the user who ran sudo. Never fails the installation.
+create_desktop_icon() {
+    local user="${SUDO_USER:-}" uid status=0
+    [ -n "${user}" ] || return 0
+    uid="$(id -u "${user}" 2> /dev/null)" || return 0
+    [ "${uid}" -ne 0 ] || return 0
+    run_as_user "${user}" "${PLACE_ICON}" || status=$?
+    case "${status}" in
+        0) echo "  Added a PrintPilotProxy icon to the desktop of ${user}." ;;
+        10) echo "  Note: ${user} has no Desktop folder, so no desktop icon was added."; return 0 ;;
+        11) echo "  Note: the desktop of ${user} already has another item named PrintPilotProxy; it was left unchanged."; return 0 ;;
+        *) echo "  Note: the desktop icon for ${user} could not be created (macOS may block Terminal from the Desktop folder)."; return 0 ;;
+    esac
+    if ! grep -qxF -- "${user}" "${ICON_USERS}" 2> /dev/null; then
+        echo "${user}" >> "${ICON_USERS}" || echo "  Note: ${ICON_USERS} could not be written; --uninstall will leave the desktop icon."
+    fi
+}
+
+# Removes the desktop icons recorded above. Never fails the removal.
+remove_desktop_icons() {
+    local user
+    [ -f "${ICON_USERS}" ] || return 0
+    while IFS= read -r user; do
+        if [ -z "${user}" ] || ! id -u "${user}" > /dev/null 2>&1; then
+            continue
+        fi
+        run_as_user "${user}" "${REMOVE_ICON}" || echo "Note: the desktop icon of ${user} could not be removed."
+    done < "${ICON_USERS}"
+}
+
 stop_daemon() {
     launchctl bootout "system/${LABEL}" > /dev/null 2>&1 || true
 }
@@ -55,6 +119,7 @@ if [ "${mode}" = "uninstall" ]; then
     stop_daemon
     rm -f "${PLIST}"
     [ -L "${CLI_LINK}" ] && rm -f "${CLI_LINK}"
+    remove_desktop_icons || true
     rm -rf "${PREFIX:?}"
     if [ "${purge}" -eq 1 ]; then
         rm -rf "${APP_DIR:?}" "${LOG_DIR:?}"
@@ -98,7 +163,7 @@ stop_daemon
 install -d -m 0755 "${PREFIX}"
 rm -rf "${PREFIX:?}/service" "${PREFIX:?}/cli"
 cp -R "${source_dir}/service" "${source_dir}/cli" "${PREFIX}/"
-desktop_app="${PREFIX}/desktop/PrintPilotProxy.app"
+desktop_app="${DESKTOP_APP}"
 installed_desktop=0
 if [ -x "${source_dir}/desktop/PrintPilotProxy.app/Contents/MacOS/PrintPilotProxy.Desktop" ]; then
     install -d -m 0755 "${PREFIX}/desktop"
@@ -148,4 +213,7 @@ PrintPilotProxy is installed in ${PREFIX} and running as ${SERVICE_USER}.
 EOF
 if [ -d "${desktop_app}" ]; then
     echo "  Open the desktop app: open \"${desktop_app}\""
+fi
+if [ "${installed_desktop}" -eq 1 ]; then
+    create_desktop_icon || true
 fi
