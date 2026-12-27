@@ -74,6 +74,8 @@ docker run -d --name printpilotproxy --restart unless-stopped \
   adminalacamit/printpilot-proxy:1.3.0
 ```
 
+`1.3.0` is a fixed version and is recommended for servers. To always get the newest release, use `latest` instead: `adminalacamit/printpilot-proxy:latest`.
+
 Before you start it, allow inbound TCP 3128 and UDP 37421 in the host firewall from your client network only. For Docker Desktop, Docker Compose and managing the container, see [docs/DOCKER.md](docs/DOCKER.md).
 
 ## Configuration Overview
